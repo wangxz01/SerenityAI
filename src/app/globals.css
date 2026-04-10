@@ -1,0 +1,369 @@
+:root {
+  color-scheme: light;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  --bg: #ebe3db;
+  --bg-soft: #f4efe8;
+  --bg-deep: #d5d2d0;
+  --text: #2f2a27;
+  --muted: rgba(47, 42, 39, 0.7);
+  --border: rgba(86, 73, 61, 0.12);
+  --card: rgba(255, 249, 243, 0.68);
+  --accent: #78685c;
+  --accent-soft: #d7c6b7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.92), transparent 34%),
+    radial-gradient(circle at 20% 20%, rgba(255, 241, 227, 0.55), transparent 22%),
+    linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 48%, var(--bg-deep) 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.home-main {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero-card,
+.section-card,
+.wizard-shell,
+.preview-card,
+.progress-card,
+.player-shell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: 0 24px 80px rgba(97, 80, 64, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.hero-card,
+.wizard-shell,
+.preview-card,
+.progress-card,
+.player-shell {
+  padding: 2rem;
+}
+
+.section-card {
+  padding: 1.5rem;
+}
+
+.hero-card h1,
+.wizard-shell h1,
+.preview-card h1,
+.progress-card h1,
+.player-meta h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.hero-copy,
+.muted-copy,
+.section-header p,
+.session-card span,
+.preset-card p,
+.preview-card p,
+.progress-card p {
+  color: var(--muted);
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+  line-height: 1.7;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(120, 104, 92, 0.84);
+}
+
+.hero-actions,
+.wizard-footer,
+.tag-row,
+.preview-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.primary-button,
+.secondary-button,
+.step-pill,
+.tag,
+.session-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid var(--border);
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: linear-gradient(180deg, #8e7c70 0%, #6f5f53 100%);
+  color: white;
+}
+
+.secondary-button,
+.step-pill,
+.tag,
+.session-status {
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--text);
+}
+
+.step-pill.active {
+  background: rgba(215, 198, 183, 0.72);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.preset-grid,
+.session-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.preset-card,
+.session-card,
+.helper-card,
+.wizard-panel,
+.script-details {
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.preset-card,
+.helper-card {
+  padding: 1rem 1.1rem;
+}
+
+.session-card {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1rem;
+}
+
+.wizard-header,
+.wizard-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.wizard-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.5rem 0;
+}
+
+.wizard-panel {
+  padding: 1rem;
+}
+
+.wizard-panel label {
+  display: grid;
+  gap: 0.45rem;
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+}
+
+.text-input,
+.text-area,
+.wizard-panel select {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.85rem 1rem;
+}
+
+.error-copy {
+  color: #8b3d3d;
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+}
+
+.preview-card blockquote {
+  margin: 1rem 0;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid rgba(120, 104, 92, 0.35);
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 18px;
+}
+
+.script-details {
+  padding: 1rem;
+}
+
+.script-details summary {
+  cursor: pointer;
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+}
+
+.progress-card {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.pulse-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(120, 104, 92, 0.85);
+  box-shadow: 0 0 0 0 rgba(120, 104, 92, 0.24);
+  animation: pulse 1.8s infinite;
+}
+
+.player-page {
+  position: relative;
+  min-height: 72vh;
+  border-radius: 32px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.ambient-background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.ambient-background.fallback {
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.75), transparent 30%),
+    linear-gradient(180deg, #f0e7de 0%, #d9d4d0 46%, #b5babf 100%);
+}
+
+.ambient-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.42), transparent 18%),
+    radial-gradient(circle at 75% 35%, rgba(255, 255, 255, 0.18), transparent 20%),
+    linear-gradient(180deg, rgba(245, 239, 233, 0.14) 0%, rgba(125, 122, 129, 0.34) 100%);
+  animation: floatMist 12s ease-in-out infinite alternate;
+}
+
+.player-shell {
+  position: relative;
+  z-index: 1;
+  width: min(720px, calc(100% - 2rem));
+  margin: 2rem auto;
+}
+
+.player-shell audio {
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.caption-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.caption-line {
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.34);
+  color: var(--muted);
+}
+
+.caption-line.active {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(120, 104, 92, 0.24);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(120, 104, 92, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(120, 104, 92, 0);
+  }
+}
+
+@keyframes floatMist {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    transform: scale(1.06) translateY(-10px);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-shell {
+    width: min(100% - 1rem, 100%);
+    padding: 1rem 0 2rem;
+  }
+
+  .hero-card,
+  .wizard-shell,
+  .preview-card,
+  .progress-card,
+  .player-shell {
+    padding: 1.25rem;
+  }
+
+  .section-header {
+    align-items: start;
+    flex-direction: column;
+  }
+}
