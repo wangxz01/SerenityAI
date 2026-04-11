@@ -260,6 +260,6 @@ pnpm e2e
 
 ## License
 
-当前仓库尚未添加 license。
+本项目使用 `MIT` License。
 
-如果你准备公开开源，建议补一个明确的许可证，例如 `MIT`。
+详见 [`LICENSE`](./LICENSE)。
